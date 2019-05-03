@@ -1,14 +1,18 @@
 # インストール
+
+## Releasesをクリック
 ![Release](https://waiei.net/wiki_img/waiei_core/inst_1.png)
 
-* Releasesをクリックします。
+トップページからreleasesをクリックします。
 
 
+## ダウンロード
 ![Download](https://waiei.net/wiki_img/waiei_core/inst_2.png)
 
-* zipをダウンロードします。一覧が表示されていない場合は「Assets」をクリックしてください。
+Windows環境では基本的にzipをダウンロードします。一覧が表示されていない場合は「Assets」をクリックしてください。
 
 
+## フォルダの統合
 ![Install](https://waiei.net/wiki_img/waiei_core/inst_3.png)
 
-* 展開後のフォルダ内にあるScriptsフォルダをあなたのテーマのScriptsフォルダと統合してください。
+展開後のフォルダ内にあるScriptsフォルダをあなたのテーマのScriptsフォルダと統合してください。
