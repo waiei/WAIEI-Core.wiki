@@ -19,7 +19,7 @@
         ScrollReverse  = {'ScrollReverse', 'ScrollReverse2'},
     }
 
-スコア共有のための連携処理を行うActorを返却します。
+ゲーム中のハイスピード・スクロール方向変更の処理を行うActorを返却します。
 
 Metrics.iniで定義したコードをp3に指定してください。
 
