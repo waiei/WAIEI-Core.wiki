@@ -1,7 +1,7 @@
 # インストール
 ![Release](https://waiei.net/wiki_img/waiei_core/inst_1.png)
 
-* Releaseをクリックします。
+* Releasesをクリックします。
 
 
 ![Download](https://waiei.net/wiki_img/waiei_core/inst_2.png)
