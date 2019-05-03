@@ -67,6 +67,8 @@ p2で指定したプレイヤーのセーブデータからファイルを読み
         end
     end
 
+***
+
 ## (FILE):Parameter(_string_ p1)
 **p1 : 取得したいパラメータ名**
 
@@ -86,6 +88,8 @@ Group.iniやcrs書式を取得することができます。
         file:Close()
     end
 
+***
+
 ## (FILE):File()
 **return : _RageFile_**
 
@@ -99,6 +103,8 @@ OpenしたファイルをStepMania側で用意されている関数で使用で�
         _SYS(rageFile:GetLine())    // 1行取得
         rageFile:Close()    // file:Close()は不要
     end
+
+***
 
 ## (FILE):Close()
 
