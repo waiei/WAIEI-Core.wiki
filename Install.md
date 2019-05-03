@@ -1,10 +1,10 @@
 # インストール
-![Release](https://waiei.net/wiki_img/waiei_core/inst__01.png)
+![Release](https://waiei.net/wiki_img/waiei_core/inst_01.png)
 
 * Releaseをクリックします。
 
 
-![Download](https://waiei.net/wiki_img/waiei_core/inst__02.png)
+![Download](https://waiei.net/wiki_img/waiei_core/inst_02.png)
 
 * zipをダウンロードします。一覧が表示されていない場合は「Assets」をクリックしてください。
 
