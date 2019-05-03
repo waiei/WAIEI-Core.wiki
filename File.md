@@ -66,3 +66,42 @@ p2で指定したプレイヤーのセーブデータからファイルを読み
             // 100バイト以上
         end
     end
+
+## (FILE):Parameter(_string_ p1)
+**p1 : 取得したいパラメータ名**
+
+**return : _string_**
+
+ファイル内の`#＜p1の値＞:内容;`行を取得し、内容を取得します。p1に指定する文字は大文字小文字を区別しません。
+
+Group.iniやcrs書式を取得することができます。
+
+ただし、Group.iniは専用の関数があるためそちらを使用することを推奨します。
+
+同じパラメータが複数行に書かれている場合、最初の1行が取得されます。
+
+    local file = YA_FILE:Open('Courses/Sample/Example.crs')
+    if file then
+        _SYS(file:Parameter('COURSE'))    // コース名を取得
+        file:Close()
+    end
+
+## (FILE):File()
+**return : _RageFile_**
+
+OpenしたファイルをStepMania側で用意されている関数で使用できるようにするためのRageFileハンドルを返却します。
+
+ただし、Openで開いたファイルは読み取りモードで開いているため、ファイルの保存はできません。
+
+    local file = YA_FILE:Open('Courses/Sample/Example.crs')
+    if file then
+        local rageFile = file:File()
+        _SYS(rageFile:GetLine())    // 1行取得
+        rageFile:Close()    // file:Close()は不要
+    end
+
+## (FILE):Close()
+
+Openしたファイルを閉じます。
+
+CloseをしないとStepManiaを終了するまでメモリ上に残り続けるので注意してください。
