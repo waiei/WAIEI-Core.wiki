@@ -2,6 +2,8 @@
 
 通常は`YA_SCROLL:Actor()`だけで問題ありません。
 
+ゲーム中にSelect + 左右でハイスピードの変更、Select + 上下でスクロール方向の変更が行えるようになります。
+
 ## YA_SCROLL:Actor(_bool_ p1, _bool_ p2, _table_ p3)
 **p1(optional) : ハイスピード変更の利用可能フラグ（デフォルト : 有効）**
 
