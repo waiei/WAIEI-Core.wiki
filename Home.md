@@ -16,4 +16,4 @@
 * [スクロール(YA_SCROLL)](Scroll)
   * ゲーム中のハイスピード・スクロール方向変更
 * [リザルト連携(YA_SHARE)](Share)
-  * waieiSystemsを連携したTwitterリザルト投稿機能
+  * waieiSystemsと連携したTwitterリザルト投稿機能
