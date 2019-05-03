@@ -23,7 +23,7 @@ Metrics.iniで定義したコードをp2に指定してください。
 
 ### BGAnimations/ScreenEvaluation ○○○
     return Def.ActorFrame{
-        YA_SHARE:Actor(true, {'Share', 'Share2'});
+        YA_SHARE:Actor(true, {'Share', 'Share2'});    // 引数なしでもOK
     }
 
 ***
@@ -38,7 +38,7 @@ Metrics.iniで定義したコードをp2に指定してください。
 ## YA_SHARE:Url(_PlayerNumber_ p1, _table_ p2)
 **p1 : プレイヤー定数**
 
-**p2(optional) : アドレス**
+**p2(optional) : 日時が格納されたテーブル**
 
 リザルト共有連携システムへのURLを生成します。
 
