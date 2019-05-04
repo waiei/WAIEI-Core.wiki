@@ -47,7 +47,7 @@ p2で指定したプレイヤーのセーブデータからファイルを読み
 
     local file = YA_FILE:Profile('SpeedMods.txt', PLAYER_1)    -- プレイヤー1のSpeedMods.txtがあれば取得
     if file then
-        _SYS(file:Read())                                      -- ファイルの中身をすべて取得して閉じる
+        _SYS(file:Read())    -- ファイルの中身をすべて取得して閉じる
     end
 
 ***
@@ -101,7 +101,7 @@ OpenしたファイルをStepMania側で用意されている関数で使用で�
     if file then
         local rageFile = file:File()
         _SYS(rageFile:GetLine())    -- 1行取得
-        rageFile:Close()    -- file:Close()は不要
+        rageFile:Close()            -- file:Close()は不要
     end
 
 ***
