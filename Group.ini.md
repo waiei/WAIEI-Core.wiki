@@ -125,13 +125,10 @@ MusicWheelItem Song NormalPart
 
     local song = params.Song    -- 現在の楽曲を取得
     if song then
-        if YA_GROUP:MeterType(song) == 'DDR' then
-            -- 10段階難易度
-        elseif YA_GROUP:MeterType(song) == 'DDR X' then
-            -- 20段階難易度
-        else
-            -- その他の難易度（ITG等）
-        end
+        _SYS(
+            'グループ名 : '..song:GetGroupName()..'\n'
+            'パッケージ制作者が想定しているグループ名 : '..YA_GROUP:OriginalName(song)
+        )
     end
 
 ***
