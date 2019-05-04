@@ -121,8 +121,6 @@ ActorではないのでDef.ActorFrame内での呼び出しはできません。
 
 事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
 
-MusicWheelItem Song NormalPart
-
     local song = params.Song    -- 現在の楽曲を取得
     if song then
         _SYS(
