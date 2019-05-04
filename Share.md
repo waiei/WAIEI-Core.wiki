@@ -23,7 +23,7 @@ Metrics.iniで定義したコードをp2に指定してください。
 
 ### BGAnimations/ScreenEvaluation ○○○
     return Def.ActorFrame{
-        YA_SHARE:Actor(true, {'Share', 'Share2'});    // 引数なしでもOK
+        YA_SHARE:Actor()
     }
 
 ***
