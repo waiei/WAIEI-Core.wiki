@@ -124,8 +124,9 @@ ActorではないのでDef.ActorFrame内での呼び出しはできません。
     local song = params.Song    -- 現在の楽曲を取得
     if song then
         _SYS(
-            'グループ名 : '..song:GetGroupName()..'\n'
-            'パッケージ制作者が想定しているグループ名 : '..YA_GROUP:OriginalName(song)
+            'グループフォルダ名 : '..song:GetGroupName()..'\n'
+            'パッケージ制作者が想定しているグループフォルダ名 : '..YA_GROUP:OriginalName(song)..'\n'
+            '画面上に表示させたいグループ名 : '..YA_GROUP:GroupName(song)
         )
     end
 
