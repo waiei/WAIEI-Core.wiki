@@ -121,7 +121,7 @@ ActorではないのでDef.ActorFrame内での呼び出しはできません。
 
 事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
 
-    local song = params.Song    -- 現在の楽曲を取得
+    local song = GAMESTATE:GetCurrentSong()    -- 現在の楽曲を取得
     if song then
         _SYS(
             song:GetGroupName()..'(グループフォルダ名)\n'
@@ -143,8 +143,7 @@ ActorではないのでDef.ActorFrame内での呼び出しはできません。
 
 事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
 
-MusicWheelItem Song NormalPart
-
+### MusicWheelItem Song NormalPart
     local song = params.Song    -- 現在の楽曲を取得
     if song then
         self:diffusealpha(YA_GROUP:MenuColor(song))    -- 楽曲カラーを取得
@@ -164,8 +163,7 @@ MusicWheelItem Song NormalPart
 
 事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
 
-MusicWheelItem Song NormalPart
-
+### MusicWheelItem Song NormalPart
     local song = params.Song    -- 現在の楽曲を取得
     if song then
         if YA_GROUP:MeterType(song) == 'DDR' then
