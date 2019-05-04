@@ -1,5 +1,9 @@
 # YA_GROUP
 
+Group.iniの書式そのものについては別途まとめてありますのでそちらをご覧ください。
+
+[waiei / Group.iniコマンドリスト](https://sm.waiei.net/other/group.html)
+
 基本的に`Open, Value`はリザルト画面のような読み込みに時間のかかってもいい画面で使用する想定です。
 
 選曲画面のように速度が求められる画面では`Scan`関連の関数を使用してください。
