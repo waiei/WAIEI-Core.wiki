@@ -18,14 +18,14 @@
 
     local file = YA_FILE:Open('Sample.txt')    -- StepManiaフォルダ直下のSample.txtを読み取る準備
     if file then
-        _SYS(file:Parameter('TEST'))    -- ファイル内の#TEST:＜この部分を取得＞;
-        file:Close()    -- 最後は閉じること
+        _SYS(file:Parameter('TEST'))           -- ファイル内の#TEST:＜この部分を取得＞;
+        file:Close()                           -- 最後は閉じること
     end
 　
 
     local file = YA_FILE:Open('Sample.txt')    -- StepManiaフォルダ直下のSample.txtを読み取る準備
     if file then
-        _SYS(file:Read())    -- ファイルの中身をすべて取得して閉じる（Closeは不要）
+        _SYS(file:Read())                      -- ファイルの中身をすべて取得して閉じる（Closeは不要）
     end
 
 ***
@@ -47,7 +47,7 @@ p2で指定したプレイヤーのセーブデータからファイルを読み
 
     local file = YA_FILE:Profile('SpeedMods.txt', PLAYER_1)    -- プレイヤー1のSpeedMods.txtがあれば取得
     if file then
-        _SYS(file:Read())    -- ファイルの中身をすべて取得して閉じる
+        _SYS(file:Read())                                      -- ファイルの中身をすべて取得して閉じる
     end
 
 ***
