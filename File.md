@@ -16,16 +16,16 @@
 
 ファイルが取得できなかった場合はnilが返却されます。
 
-    local file = YA_FILE:Open('Sample.txt')    // StepManiaフォルダ直下のSample.txtを読み取る準備
+    local file = YA_FILE:Open('Sample.txt')    -- StepManiaフォルダ直下のSample.txtを読み取る準備
     if file then
-        _SYS(file:Parameter('TEST'))    // ファイル内の#TEST:＜この部分を取得＞;
-        file:Close()    // 最後は閉じること
+        _SYS(file:Parameter('TEST'))    -- ファイル内の#TEST:＜この部分を取得＞;
+        file:Close()    -- 最後は閉じること
     end
 　
 
-    local file = YA_FILE:Open('Sample.txt')    // StepManiaフォルダ直下のSample.txtを読み取る準備
+    local file = YA_FILE:Open('Sample.txt')    -- StepManiaフォルダ直下のSample.txtを読み取る準備
     if file then
-        _SYS(file:Read())    // ファイルの中身をすべて取得して閉じる（Closeは不要）
+        _SYS(file:Read())    -- ファイルの中身をすべて取得して閉じる（Closeは不要）
     end
 
 ***
@@ -45,9 +45,9 @@ p2で指定したプレイヤーのセーブデータからファイルを読み
 
 それでも取得できなかった場合はnilが返却されます。
 
-    local file = YA_FILE:Profile('SpeedMods.txt', PLAYER_1)    // プレイヤー1のSpeedMods.txtがあれば取得
+    local file = YA_FILE:Profile('SpeedMods.txt', PLAYER_1)    -- プレイヤー1のSpeedMods.txtがあれば取得
     if file then
-        _SYS(file:Read())    // ファイルの中身をすべて取得して閉じる
+        _SYS(file:Read())    -- ファイルの中身をすべて取得して閉じる
     end
 
 ***
@@ -63,7 +63,7 @@ p2で指定したプレイヤーのセーブデータからファイルを読み
     if file then
         local data = file:Read()
         if #data >= 100 then
-            // 100バイト以上
+            -- 100バイト以上
         end
     end
 
@@ -84,7 +84,7 @@ Group.iniやcrs書式を取得することができます。
 
     local file = YA_FILE:Open('Courses/Sample/Example.crs')
     if file then
-        _SYS(file:Parameter('COURSE'))    // コース名を取得
+        _SYS(file:Parameter('COURSE'))    -- コース名を取得
         file:Close()
     end
 
@@ -100,8 +100,8 @@ OpenしたファイルをStepMania側で用意されている関数で使用で�
     local file = YA_FILE:Open('Courses/Sample/Example.crs')
     if file then
         local rageFile = file:File()
-        _SYS(rageFile:GetLine())    // 1行取得
-        rageFile:Close()    // file:Close()は不要
+        _SYS(rageFile:GetLine())    -- 1行取得
+        rageFile:Close()    -- file:Close()は不要
     end
 
 ***
