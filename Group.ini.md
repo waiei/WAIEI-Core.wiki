@@ -1,6 +1,8 @@
 # YA_GROUP
 
-`Open`または`Profile`を行うまで`Read, File, Close, Parameter`は使用できません。
+基本的に`Open, Value`はリザルト画面のような読み込みに時間のかかってもいい画面で使用する想定です。
+
+選曲画面のように速度が求められる画面では`Scan`関連の関数を使用してください。
 
 ## YA_GROUP:Open(_string_ p1)
 **p1 : グループ名**
