@@ -7,11 +7,11 @@
 ## YA_GROUP:Open(_string_ p1)
 **p1 : グループ名**
 
-**return : _[(FILE)](YA_FILE)_**
+**return : _[(FILE)](File)_**
 
 指定したグループのGroup.ini開き、`Read, File, Close, Parameter`を利用できるようにします。
 
-`Read, File, Close, Parameter`は[YA_FILE](YA_FILE)と同じ方法で使用できます。
+`Read, File, Close, Parameter`は[YA_FILE](File)と同じ方法で使用できます。
 
 `File, Parameter`の利用後は必ず`Close`を使用して閉じてください。
 
@@ -117,16 +117,16 @@ ActorではないのでDef.ActorFrame内での呼び出しはできません。
 
 #ORIGINALNAMEが定義されていない場合は楽曲のグループフォルダ名が返却されます。
 
-これは、グループフォルダ名を変更しても#ORIGINALNAMEで指定したフォルダとして扱うためのパラメータであり、[YA_SHARE](YA_SHARE)等グループ名が変更されると挙動に影響が出る場合の回避策として使用します。
+これは、グループフォルダ名を変更しても#ORIGINALNAMEで指定したフォルダとして扱うためのパラメータであり、[YA_SHARE](Share)等グループ名が変更されると挙動に影響が出る場合の回避策として使用します。
 
 事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
 
     local song = params.Song    -- 現在の楽曲を取得
     if song then
         _SYS(
-            'グループフォルダ名 : '..song:GetGroupName()..'\n'
-            'パッケージ制作者が想定しているグループフォルダ名 : '..YA_GROUP:OriginalName(song)..'\n'
-            '画面上に表示させたいグループ名 : '..YA_GROUP:GroupName(song)
+            song:GetGroupName()..'(グループフォルダ名)\n'
+            ..YA_GROUP:OriginalName(song)..'(パッケージ制作者が想定しているグループフォルダ名)\n'
+            ..YA_GROUP:GroupName(song)..'(画面上に表示させたいグループ名)'
         )
     end
 
