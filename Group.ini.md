@@ -13,13 +13,11 @@
 
 `File, Parameter`の利用後は必ず`Close`を使用して閉じてください。
 
-`Read`を使用した場合は自動的に`Close`が呼び出されます。
-
 ファイルが取得できなかった場合はnilが返却されます。
 
 この関数は、呼び出されるたびにファイルへアクセスするため処理に時間がかかります。
 
-METERTYPE、MENUCOLOR等、リアルタイムかつできるだけ高速に呼び出したい場合は専用の関数（後述）がありますのでそちらをご利用ください。
+METERTYPE、MENUCOLOR等、リアルタイムかつできるだけ高速に呼び出したい場合は後述の`YA_GROUP:Scan()`関連をご利用ください。
 
     local group = YA_GROUP:Open('FIXED Project')    -- 「FIXED Project」のGroup.iniを読み取る準備
     if group then
@@ -83,7 +81,7 @@ ActorではないのでDef.ActorFrame内での呼び出しはできません。
 
 メモリ上に読み込むという特性上、Ctrl+F2でスクリプトの再読み込みが行われるとクリアされてしまうのでご注意ください。
 
-### BGAnimations/ScreenEvaluation ○○○
+### BGAnimations/ScreenSelectMusic ○○○
     YA_GROUP:Scan()
     return Def.ActorFrame{(省略)}
 
@@ -108,14 +106,16 @@ ActorではないのでDef.ActorFrame内での呼び出しはできません。
 
 ***
 
-## YA_GROUP:MeterType(_Song_ p1)
+## YA_GROUP:OriginalName(_Song_ p1)
 **p1 : 楽曲**
 
 **return : _string_**
 
-指定した楽曲の#METERTYPEを返却します。
+指定した楽曲の#ORIGINALNAMEを返却します。
 
-#METERTYPEが定義されていない場合は`DDR`が返却されます。
+#ORIGINALNAMEが定義されていない場合は楽曲のグループフォルダ名が返却されます。
+
+これは、グループフォルダ名を変更しても#ORIGINALNAMEで指定したフォルダとして扱うためのパラメータであり、[YA_SHARE](YA_SHARE)等グループ名が変更されると挙動に影響が出る場合の回避策として使用します。
 
 事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
 
@@ -152,3 +152,47 @@ MusicWheelItem Song NormalPart
         self:diffusealpha(YA_GROUP:MenuColor(song))    -- 楽曲カラーを取得
         self:settext(song:GetDisplayFullTitle())
     end
+
+***
+
+## YA_GROUP:MeterType(_Song_ p1)
+**p1 : 楽曲**
+
+**return : _string_**
+
+指定した楽曲の#METERTYPEを返却します。
+
+#METERTYPEが定義されていない場合は`DDR`が返却されます。
+
+事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
+
+MusicWheelItem Song NormalPart
+
+    local song = params.Song    -- 現在の楽曲を取得
+    if song then
+        if YA_GROUP:MeterType(song) == 'DDR' then
+            -- 10段階難易度
+        elseif YA_GROUP:MeterType(song) == 'DDR X' then
+            -- 20段階難易度
+        else
+            -- その他の難易度（ITG等）
+        end
+    end
+
+***
+
+## YA_GROUP:SortSongs(_string_ p1)
+**p1 : ソート名**
+
+**return : _string_**
+
+Group.iniの`#SortList_Front, #SortList_Rear`に記載された順序に沿って楽曲が並ぶようにソート定義ファイルを作成します。
+
+定義したデータは`Themes/テーマ名/Other/SongManager ソート名.txt`に保存され、`SONGMAN:SetPreferredSongs()`で指定後に選曲画面で「ユーザーソート」（Preferred）を選択すると定義通りの順序に並んで表示されます。
+
+※すべての楽曲フォルダ名が記載されるので、テーマ配信時に消し忘れの無いようご注意ください。
+
+### BGAnimations/ScreenSelectMusic ○○○
+    YA_GROUP:SortSongs('Sample')           -- 定義ファイルを作成
+    SONGMAN:SetPreferredSongs('Sample')    -- カスタムソートを指定
+    return Def.ActorFrame{(省略)}
