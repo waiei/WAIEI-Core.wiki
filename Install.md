@@ -16,3 +16,9 @@ Windows環境では基本的にzipをダウンロードします。一覧が表�
 ![Install](https://waiei.net/wiki_img/waiei_core/inst_3.png)
 
 展開後のフォルダ内にあるScriptsフォルダをあなたのテーマのScriptsフォルダと統合してください。
+
+***
+
+## 開発最新バージョン
+![Install](https://waiei.net/wiki_img/waiei_core/inst_4.png)
+Releaseされていない変更点が必要な場合はトップページからMasterブランチのコピーをダウンロードしてください。
