@@ -150,7 +150,7 @@ ActorではないのでDef.ActorFrame内での呼び出しはできません。
 ### MusicWheelItem Song NormalPart
     local song = params.Song    -- 現在の楽曲を取得
     if song then
-        self:diffusealpha(YA_GROUP:MenuColor(song))    -- 楽曲カラーを取得
+        self:diffuse(YA_GROUP:MenuColor(song))    -- 楽曲カラーを取得
         self:settext(song:GetDisplayFullTitle())
     end
 
