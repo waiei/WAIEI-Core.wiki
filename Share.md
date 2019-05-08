@@ -65,7 +65,7 @@ p2にはリザルト画面へ遷移した時刻をテーブルにして渡して
 
 **！この関数は次期バージョンで挙動が変わります。(YA_VER:Core() >= 18)**
 
-### YA_SHARE:Url(_PlayerNumber_ p1, _table_ p2)　＜！＞
+### YA_SHARE:Url(_PlayerNumber_ p1, _table_ p2)
 **p1 : プレイヤー定数**
 
 **p2(optional) : 日時が格納されたテーブル**
