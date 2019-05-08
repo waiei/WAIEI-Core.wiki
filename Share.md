@@ -63,24 +63,20 @@ p2にはリザルト画面へ遷移した時刻をテーブルにして渡して
 
 指定しなくても問題ないですが、関数呼び出し時の時刻となるため正確性に欠けます。
 
-**！この関数は次期バージョンで削除されます。**
+**！この関数は次期バージョンで挙動が変わります。(YA_VER:Core() >= 18)**
 
-***
-
-## YA_SHARE:Query(_PlayerNumber_ p1, _table_ p2)　＜！＞
+### YA_SHARE:Url(_PlayerNumber_ p1, _table_ p2)　＜！＞
 **p1 : プレイヤー定数**
 
 **p2(optional) : 日時が格納されたテーブル**
 
-**return : _table_ {Query = _string_, Error = _string_}**
+**return : _table_ {Url = _string_, Query = _string_, Error = _string_}**
 
-**！この関数は次期バージョンで追加されます。**
+リザルト共有連携システムへのURLと必要なクエリを生成して返却します。
 
-リザルト共有連携システムへのURLのクエリを生成します。
+成功した場合はUrlに連携システムへのURLが、Queryにクエリ文字列が、Errorにnilが返却されます。
 
-成功した場合はQueryにクエリ文字列が、Errorにnilが返却されます。
-
-失敗した場合はQueryにnilが、Errorにエラーメッセージが返却されます。
+失敗した場合はUrlに連携システムへのURLが、Queryにnilが、Errorにエラーメッセージが返却されます。
 
 p2にはリザルト画面へ遷移した時刻をテーブルにして渡してください。
 テーブル内容は以下の通りです。
@@ -97,7 +93,8 @@ p2にはリザルト画面へ遷移した時刻をテーブルにして渡して
 
     local query = YA_SHARE:Query(PLAYER_1)
     if query['Query'] then
-        YA_SHARE:Send(query['Query'])    -- 連携システムのURLを開く
+        YA_SHARE:Send(query['Query'])                        -- 連携システムのURLを開く
+        local fullUrl = query['Url']..'?'..query['Query']    -- 完全なURL
     else
         _SYS(query['Error'])             -- エラーメッセージを表示する
     end
