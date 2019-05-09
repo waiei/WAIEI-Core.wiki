@@ -10,3 +10,4 @@ API
 * [スコア(YA_SCORE)](Score)
 * [スクロール(YA_SCROLL)](Scroll)
 * [リザルト連携(YA_SHARE)](Share)
+* [QRコード表示(YA_QRCODE)](Qrcode)
