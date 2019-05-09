@@ -36,6 +36,7 @@ p4を大きくすればするほど長い文字列のQRコード生成ができ�
             end
         };
     }
+　
 
     -- YA_QRCODE:Actor()を別ファイルに書いている場合
     t[#t+1] = Def.ActorFrame{
