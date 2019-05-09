@@ -17,9 +17,9 @@
 
 **p4(optional) : 1辺あたりの最大セル数（デフォルト50）**
 
-**return : _Actor_**
+**return : _ActorFrame_**
 
-QRコードの表示を行うActorを返却します。
+QRコードの表示を行うActorFrameを返却します。
 
 SetQrメッセージを送信して内容を書き換えます。
 
