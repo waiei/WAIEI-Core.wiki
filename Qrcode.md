@@ -31,7 +31,8 @@ p4を大きくすればするほど長い文字列のQRコード生成ができ�
     t[#t+1] = Def.ActorFrame{
         YA_QRCODE:Actor('ID', 100)..{
             OnCommand = function(self)
-                self:playcommand('SetQr', {Id = 'ID', Text = '任意の文字'})    -- 同じActorFrame内ならplaycommandで可能
+                -- 同じActorFrame内ならplaycommandで可能
+                self:playcommand('SetQr', {Id = 'ID', Text = '任意の文字'})
             end
         };
     }
@@ -41,7 +42,8 @@ p4を大きくすればするほど長い文字列のQRコード生成ができ�
         Def.Quad{
             OnCommand = function(self)
                 self:zoomto(250,50)
-                MESSAGEMAN:Broadcast('SetQr', {Id = 'ID', Text = '任意の文字'})    -- Broadcastを使用
+                -- Broadcastを使用
+                MESSAGEMAN:Broadcast('SetQr', {Id = 'ID', Text = '任意の文字'})
             end
         };
     }
@@ -63,14 +65,14 @@ SetQrメッセージにはId（識別ID）とBefore（生成前コマンド）�
             MESSAGEMAN:Broadcast('SetQr', {
                 Id    = 'Sample',
                 Text  = 'カラフルなコード',
-                After = afterFunction,
+                After = afterFunction,    -- SetQrメッセージ後に実行
             })
         end;
     }
 
 上記コードでは、QRコードの色が白地・黒から白地・赤に20秒かけて変化します。
 
-（Beforeは基本的にあまり使わないものと思ってください）
+（Beforeは各セルの位置が確定する前に実行されるため、基本的にあまり使わないものと思ってください）
 
 After、Beforeではparamsを受け取ることができます。それぞれ以下の値が格納されています。
 
