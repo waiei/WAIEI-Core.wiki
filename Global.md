@@ -36,5 +36,5 @@ nilを渡すと`<nil>`と表示されます。
 
 **p2 : 上書きフラグ（デフォルト : false）**
 
-指定したテキストをThemes/テーマ名/DebugLogsフォルダ下のWAIEI Core.logに出力します。
+指定したテキストをThemes/テーマ名/DebugLogsフォルダ下のYYYY-mm-dd.log（例：2019-05-10.log）に出力します。
 p2がtrueの時は内容を置き換え、falseの時は最下行に追記します。
