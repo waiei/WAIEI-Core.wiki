@@ -17,3 +17,5 @@
   * ゲーム中のハイスピード・スクロール方向変更
 * [リザルト連携(YA_SHARE)](Share)
   * waieiSystemsと連携したTwitterリザルト投稿機能
+* [QRコード表示(YA_QRCODE)](Qrcode)
+  * QRコードの表示機能
