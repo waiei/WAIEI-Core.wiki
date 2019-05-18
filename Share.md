@@ -136,7 +136,7 @@ end
 ```Lua
 YA_SHARE:Messages({
     -- 直接指定
-    Profile = 'プロフィール未設定時のカスタムメッセージ',
+    Profile = 'PROFILE未設定時のカスタムメッセージ',
     -- 言語ファイルに定義することで多言語対応可能
     Song    = THEME:GetString('ShareResult', 'InvalidSong'),
     -- Courseは未指定なので変更されない
