@@ -25,11 +25,13 @@ Group.iniの書式そのものについては別途まとめてありますの�
 
 METERTYPE、MENUCOLOR等、リアルタイムかつできるだけ高速に呼び出したい場合は後述の`YA_GROUP:Scan()`関連をご利用ください。
 
-    local group = YA_GROUP:Open('FIXED Project')    -- 「FIXED Project」のGroup.iniを読み取る準備
-    if group then
-        _SYS(group:Parameter('url'))                -- #URLを取得
-        group:Close()                               -- 最後は閉じること
-    end
+```Lua
+local group = YA_GROUP:Open('FIXED Project')    -- 「FIXED Project」のGroup.iniを読み取る準備
+if group then
+    _SYS(group:Parameter('url'))                -- #URLを取得
+    group:Close()                               -- 最後は閉じること
+end
+```
 
 ***
 
@@ -45,12 +47,14 @@ MENUCOLOR等、複数値を記述できる書式のパラメータから指定�
 p1に渡すテキストは`#パラメータ:値A|楽曲フォルダ1|楽曲フォルダ2...:値B|楽曲フォルダ1|楽曲フォルダ2...;`形式を`(FILE):Parameter()`で取得した値となります。
 検索文字の情報がない場合、最初の値が返却されます。
 
-    local group = YA_GROUP:Open('FIXED Project')         -- 「FIXED Project」のGroup.iniを読み取る準備
-    if group then
-        local names = group:Parameter('OriginalName')    -- ORIGINALNAMEを取得
-        _SYS(YA_GROUP:Value(names, 'white_spring'))      -- white_springのORIGINALNAMEを取得
-        group:Close()                                    -- 最後は閉じること
-    end
+```Lua
+local group = YA_GROUP:Open('FIXED Project')         -- 「FIXED Project」のGroup.iniを読み取る準備
+if group then
+    local names = group:Parameter('OriginalName')    -- ORIGINALNAMEを取得
+    _SYS(YA_GROUP:Value(names, 'white_spring'))      -- white_springのORIGINALNAMEを取得
+    group:Close()                                    -- 最後は閉じること
+end
+```
 
 ***
 
@@ -63,13 +67,15 @@ Song型から楽曲のフォルダ名を返却します。
 
 Group.iniで楽曲単位で情報を記載する場合は基本的にフォルダ名が使用されるため、この関数でSong型からフォルダ名を取得します。
 
-    local group = YA_GROUP:Open('FIXED Project')         -- 「FIXED Project」のGroup.iniを読み取る準備
-    if group then
-        local colors = group:Parameter('MenuColor')                       -- MENUCOLORを取得
-        local folder = YA_GROUP:FolderName(GAMESTATE:GeuCurrentSong())    -- 現在の楽曲を取得
-        _SYS(YA_GROUP:Value(colors, folder))                              -- 楽曲のMENUCOLORを取得
-        group:Close()                                                     -- 最後は閉じること
-    end
+```Lua
+local group = YA_GROUP:Open('FIXED Project')         -- 「FIXED Project」のGroup.iniを読み取る準備
+if group then
+    local colors = group:Parameter('MenuColor')                       -- MENUCOLORを取得
+    local folder = YA_GROUP:FolderName(GAMESTATE:GeuCurrentSong())    -- 現在の楽曲を取得
+    _SYS(YA_GROUP:Value(colors, folder))                              -- 楽曲のMENUCOLORを取得
+    group:Close()                                                     -- 最後は閉じること
+end
+```
 
 ***
 
@@ -88,8 +94,10 @@ ActorではないのでDef.ActorFrame内での呼び出しはできません。
 メモリ上に読み込むという特性上、Ctrl+F2でスクリプトの再読み込みが行われるとクリアされてしまうのでご注意ください。
 
 ### BGAnimations/ScreenSelectMusic ○○○
-    YA_GROUP:Scan()
-    return Def.ActorFrame{(省略)}
+```Lua
+YA_GROUP:Scan()
+return Def.ActorFrame{(省略)}
+```
 
 ***
 
@@ -104,11 +112,13 @@ ActorではないのでDef.ActorFrame内での呼び出しはできません。
 
 事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
 
-    local song = GAMESTATE:GetCurrentSong()    -- 現在の楽曲を取得
-    if song then
-        local group = song:GetGroupName()      -- グループ名（フォルダ名）を取得
-        _SYS(YA_GROUP:GroupName(group))        -- Groupo.iniに#NAMEが定義されていればそれを取得
-    end
+```Lua
+local song = GAMESTATE:GetCurrentSong()    -- 現在の楽曲を取得
+if song then
+    local group = song:GetGroupName()      -- グループ名（フォルダ名）を取得
+    _SYS(YA_GROUP:GroupName(group))        -- Groupo.iniに#NAMEが定義されていればそれを取得
+end
+```
 
 ***
 
@@ -125,14 +135,16 @@ ActorではないのでDef.ActorFrame内での呼び出しはできません。
 
 事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
 
-    local song = GAMESTATE:GetCurrentSong()    -- 現在の楽曲を取得
-    if song then
-        _SYS(
-            song:GetGroupName()..'(グループフォルダ名)\n'
-            ..YA_GROUP:OriginalName(song)..'(パッケージ制作者が想定しているグループフォルダ名)\n'
-            ..YA_GROUP:GroupName(song)..'(画面上に表示させたいグループ名)'
-        )
-    end
+```Lua
+local song = GAMESTATE:GetCurrentSong()    -- 現在の楽曲を取得
+if song then
+    _SYS(
+        song:GetGroupName()..'(グループフォルダ名)\n'
+        ..YA_GROUP:OriginalName(song)..'(パッケージ制作者が想定しているグループフォルダ名)\n'
+        ..YA_GROUP:GroupName(song)..'(画面上に表示させたいグループ名)'
+    )
+end
+```
 
 ***
 
@@ -148,11 +160,13 @@ ActorではないのでDef.ActorFrame内での呼び出しはできません。
 事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
 
 ### MusicWheelItem Song NormalPart
-    local song = params.Song    -- 現在の楽曲を取得
-    if song then
-        self:diffuse(YA_GROUP:MenuColor(song))    -- 楽曲カラーを取得
-        self:settext(song:GetDisplayFullTitle())
-    end
+```Lua
+local song = params.Song    -- 現在の楽曲を取得
+if song then
+    self:diffuse(YA_GROUP:MenuColor(song))    -- 楽曲カラーを取得
+    self:settext(song:GetDisplayFullTitle())
+end
+```
 
 ***
 
@@ -167,16 +181,18 @@ ActorではないのでDef.ActorFrame内での呼び出しはできません。
 
 事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
 
-    local song = GAMESTATE:GetCurrentSong()    -- 現在の楽曲を取得
-    if song then
-        if YA_GROUP:MeterType(song) == 'DDR' then
-            -- 10段階難易度
-        elseif YA_GROUP:MeterType(song) == 'DDR X' then
-            -- 20段階難易度
-        else
-            -- その他の難易度（ITG等）
-        end
+```Lua
+local song = GAMESTATE:GetCurrentSong()    -- 現在の楽曲を取得
+if song then
+    if YA_GROUP:MeterType(song) == 'DDR' then
+        -- 10段階難易度
+    elseif YA_GROUP:MeterType(song) == 'DDR X' then
+        -- 20段階難易度
+    else
+        -- その他の難易度（ITG等）
     end
+end
+```
 
 ***
 
@@ -192,6 +208,8 @@ Group.iniの`#SortList_Front, #SortList_Rear`に記載された順序に沿っ�
 ※すべての楽曲フォルダ名が記載されるので、テーマ配信時に消し忘れの無いようご注意ください。
 
 ### BGAnimations/ScreenSelectMusic ○○○
-    YA_GROUP:SortSongs('Sample')           -- 定義ファイルを作成
-    SONGMAN:SetPreferredSongs('Sample')    -- カスタムソートを指定
-    return Def.ActorFrame{(省略)}
+```Lua
+YA_GROUP:SortSongs('Sample')           -- 定義ファイルを作成
+SONGMAN:SetPreferredSongs('Sample')    -- カスタムソートを指定
+return Def.ActorFrame{(省略)}
+```
