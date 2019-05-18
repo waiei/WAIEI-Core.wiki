@@ -99,4 +99,4 @@ QRコードの色を設定します。
     YA_QRCODE:Color(Color('White'), Color('Red'))
 
     -- RGBA値で指定
-    YA_QRCODE:Color(color('#ffeeddcc'), color('553311ff'))
+    YA_QRCODE:Color(color('#ffeeddcc'), color('#553311ff'))
