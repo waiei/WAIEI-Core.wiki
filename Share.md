@@ -123,9 +123,9 @@ end
 
 返却値は、定義後の全メッセージが格納されたテーブルです。
 
-指定可能なメッセージのキーとデフォルト値は以下の通りです。
-
 渡されなかったキーのメッセージは変更されません。
+
+指定可能なメッセージのキーとデフォルト値は以下の通りです。
 
 |キー|説明|デフォルト|
 |--|--|--|
@@ -135,8 +135,53 @@ end
 
 ```Lua
 YA_SHARE:Messages({
+    -- 直接指定
     Profile = 'プロフィール未設定時のカスタムメッセージ',
-    Song    = THEME:GetString('ShareResult', 'InvalidSong'),  -- 言語ファイルに定義することで多言語対応可能
+    -- 言語ファイルに定義することで多言語対応可能
+    Song    = THEME:GetString('ShareResult', 'InvalidSong'),
     -- Courseは未指定なので変更されない
+})
+```
+
+***
+
+## YA_SHARE:Functions(_table_ p1)　＜！＞
+
+**！この関数は次期バージョンで実装されます。(YA_VER:Core() >= 21)**
+
+**p1 : 関数のテーブル**
+
+**return : _table_**
+
+リザルト連携用URL生成処理でテーマごとで処理が異なる値を渡す関数を登録します。
+
+返却値は、定義後の全関数が格納されたテーブルです。
+
+渡されなかったキーのメッセージは変更されません。
+
+指定可能な関数のキーは以下の通りです。
+
+|キー|引数|期待戻り値|説明|
+|--|--|--|--|
+|RadarValue|Player p1, string p2|int|グルーヴレーダーの値を設定します。p2にはRadarCategory_Stream等のカテゴリーを表す文字列が渡されます。|
+|Judgement|（なし）|string|判定表記をカスタムできるテーマの場合、判定名を設定します。'StepMania', 'DDR', 'DDR SuperNOVA' のいずれかに対応しています。|
+|Meter|Steps p1|int|難易度の数値を設定します。例えば100段階難易度に自動変換しているといった場合にご利用ください。|
+|HighScore|Player p1|bool|ハイスコアかどうかを設定します。|
+|ScoreType|（なし）|string|スコアタイプを設定します。YA_SCOREを使用している場合はその設定値を、使用していない場合は「Default」を渡します。'Default', 'A', 'SN2', 'Classic', 'Hybrid' のいずれかに対応しています。|
+|ThemeColor|（なし）|string|テーマ内でさらに外観を変えられるような機能を持っている場合、その名前を設定します。通常は空文字（''）です。|
+|Ultimate|（なし）|bool|特殊なライフ設定であるアルティメットライフかどうかを設定します。|
+
+```Lua
+-- 難易度の数値を2倍にする
+local function convertMeter(steps)
+    return steps:GetMeter()*2
+end
+
+YA_SHARE:Functions({
+    Meter      = convertMeter,
+    -- 直接定義も可能
+    ThemeColor = function()
+        return 'NewColor'
+    end,
 })
 ```
