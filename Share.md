@@ -197,7 +197,7 @@ YA_SHARE:Functions({
     Meter      = convertMeter,
     -- 直接定義も可能
     ThemeColor = function()
-        return 'NewColor'
-    end,
+                     return 'NewColor'
+                 end,
 })
 ```
