@@ -53,8 +53,8 @@ t[#t+1] = Def.ActorFrame{
 ```Lua
 -- YA_SHAREとの連携
 t[#t+1] = Def.ActorFrame{
-    -- QRコードのセル数（第3引数）はデフォルトの50では足りないので100くらいにしておく
-    YA_QRCODE:Actor('ShareResult', 200, 0, 100)..{
+    -- QRコードのセル数（第3引数）はデフォルトの50では足りないので85くらいにしておく
+    YA_QRCODE:Actor('ShareResult', 200, 0, 85)..{
         InitCommand = cmd(Center;visible,false);
         CodeCommand=function(self, params)
             local shareUrl = YA_SHARE:Url(params.PlayerNumber)
