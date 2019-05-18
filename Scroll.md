@@ -14,32 +14,38 @@
 **return : _Actor_**
 
 ### p3デフォルト値
-    {
-        SpeedUp        = {'SpeedUp', 'SpeedUp2'},
-        SpeedDown      = {'SpeedDown', 'SpeedDown2'},
-        ScrollStandard = {'ScrollStandard', 'ScrollStandard2'},
-        ScrollReverse  = {'ScrollReverse', 'ScrollReverse2'},
-    }
+```Lua
+{
+    SpeedUp        = {'SpeedUp', 'SpeedUp2'},
+    SpeedDown      = {'SpeedDown', 'SpeedDown2'},
+    ScrollStandard = {'ScrollStandard', 'ScrollStandard2'},
+    ScrollReverse  = {'ScrollReverse', 'ScrollReverse2'},
+}
+```
 
 ゲーム中のハイスピード・スクロール方向変更の処理を行うActorを返却します。
 
 Metrics.iniで定義したコードをp3に指定してください。
 
 ### Metrics.ini
-    CodeNames="SpeedUp,SpeedDown,ScrollStandard,ScrollReverse,SpeedUp2=SpeedUp,SpeedDown2=SpeedDown,ScrollStandard2=ScrollStandard,ScrollReverse2=ScrollReverse"
-    CodeSpeedUp="@Select-Right"
-    CodeSpeedUp2="@Select-MenuRight"
-    CodeSpeedDown="@Select-Left"
-    CodeSpeedDown2="@Select-MenuLeft"
-    CodeScrollStandard="@Select-Up"
-    CodeScrollStandard2="@Select-MenuUp"
-    CodeScrollReverse="@Select-Down"
-    CodeScrollReverse2="@Select-MenuDown"
+```ini
+CodeNames="SpeedUp,SpeedDown,ScrollStandard,ScrollReverse,SpeedUp2=SpeedUp,SpeedDown2=SpeedDown,ScrollStandard2=ScrollStandard,ScrollReverse2=ScrollReverse"
+CodeSpeedUp="@Select-Right"
+CodeSpeedUp2="@Select-MenuRight"
+CodeSpeedDown="@Select-Left"
+CodeSpeedDown2="@Select-MenuLeft"
+CodeScrollStandard="@Select-Up"
+CodeScrollStandard2="@Select-MenuUp"
+CodeScrollReverse="@Select-Down"
+CodeScrollReverse2="@Select-MenuDown"
+```
 
 ### BGAnimations/ScreenGameplay ○○○
-    return Def.ActorFrame{
-        YA_SCROLL:Actor();
-    }
+```Lua
+return Def.ActorFrame{
+    YA_SCROLL:Actor();
+}
+```
 
 ***
 
