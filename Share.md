@@ -167,7 +167,7 @@ YA_SHARE:Messages({
 |Judgement|なし|string|判定表記をカスタムできるテーマの場合、判定名を設定します。'StepMania', 'DDR', 'DDR SuperNOVA' のいずれかに対応しています。|
 |Meter|Steps p1|int|難易度の数値を設定します。例えば100段階難易度に自動変換しているといった場合にご利用ください。|
 |HighScore|Player p1|bool|ハイスコアかどうかを設定します。|
-|ScoreType|なし|string|スコアタイプを設定します。YA_SCOREを使用している場合はその設定値を、使用していない場合は「Default」を渡します。'Default', 'A', 'SN2', 'Classic', 'Hybrid' のいずれかに対応しています。|
+|ScoreType|なし|string|スコアタイプを設定します。デフォルトでは、YA_SCOREを使用している場合はその設定値を、使用していない場合は「Default」を渡します。'Default', 'A', 'SN2', 'Classic', 'Hybrid' のいずれかに対応しています。|
 |ThemeColor|なし|string|テーマ内でさらに外観を変えられるような機能を持っている場合、その名前を設定します。通常は空文字（''）です。|
 |Ultimate|なし|bool|特殊なライフ設定であるアルティメットライフかどうかを設定します。|
 
