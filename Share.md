@@ -16,15 +16,19 @@
 Metrics.iniで定義したコードをp2に指定してください。
 
 ### Metrics.ini
-    [ScreenEvaluation]
-    CodeNames="Share,Share2=Share"
-    CodeShare="Up"
-    CodeShare2="MenuUp"
+```ini
+[ScreenEvaluation]
+CodeNames="Share,Share2=Share"
+CodeShare="Up"
+CodeShare2="MenuUp"
+```
 
 ### BGAnimations/ScreenEvaluation ○○○
-    return Def.ActorFrame{
-        YA_SHARE:Actor()
-    }
+```Lua
+return Def.ActorFrame{
+    YA_SHARE:Actor()
+}
+```
 
 ***
 
@@ -53,13 +57,15 @@ Metrics.iniで定義したコードをp2に指定してください。
 p2にはリザルト画面へ遷移した時刻をテーブルにして渡してください。
 テーブル内容は以下の通りです。
 
-    {
-        year   = Year(),
-        month  = (MonthOfYear()+1),
-        day    = DayOfMonth(),
-        hour   = Hour(),
-        minute = Minute(),
-    }
+```Lua
+{
+    year   = Year(),
+    month  = (MonthOfYear()+1),
+    day    = DayOfMonth(),
+    hour   = Hour(),
+    minute = Minute(),
+}
+```
 
 指定しなくても問題ないですが、関数呼び出し時の時刻となるため正確性に欠けます。
 
@@ -81,20 +87,56 @@ p2にはリザルト画面へ遷移した時刻をテーブルにして渡して
 p2にはリザルト画面へ遷移した時刻をテーブルにして渡してください。
 テーブル内容は以下の通りです。
 
-    {
-        year   = Year(),
-        month  = (MonthOfYear()+1),
-        day    = DayOfMonth(),
-        hour   = Hour(),
-        minute = Minute(),
-    }
+```Lua
+{
+    year   = Year(),
+    month  = (MonthOfYear()+1),
+    day    = DayOfMonth(),
+    hour   = Hour(),
+    minute = Minute(),
+}
+```
 
 指定しなくても問題ないですが、関数呼び出し時の時刻となるため正確性に欠けます。
 
-    local query = YA_SHARE:Query(PLAYER_1)
-    if query['Query'] then
-        YA_SHARE:Send(query['Query'])                        -- 連携システムのURLを開く
-        local fullUrl = query['Url']..'?'..query['Query']    -- 完全なURL
-    else
-        _SYS(query['Error'])             -- エラーメッセージを表示する
-    end
+```Lua
+local query = YA_SHARE:Query(PLAYER_1)
+if query['Query'] then
+    YA_SHARE:Send(query['Query'])                        -- 連携システムのURLを開く
+    local fullUrl = query['Url']..'?'..query['Query']    -- 完全なURL
+else
+    _SYS(query['Error'])             -- エラーメッセージを表示する
+end
+```
+
+***
+
+## YA_SHARE:Messages(_table_ p1)　＜！＞
+
+**！この関数は次期バージョンで実装されます。(YA_VER:Core() >= 20)**
+
+**p1 : メッセージのテーブル**
+
+**return : _table_**
+
+リザルト連携用URL生成処理で失敗した時のメッセージを定義します。
+
+返却値は、定義後の全メッセージが格納されたテーブルです。
+
+指定可能なメッセージのキーとデフォルト値は以下の通りです。
+
+渡されなかったキーのメッセージは変更されません。
+
+|キー|説明|デフォルト|
+|--|--|--|
+|Profile|Profileの設定がされていない|この機能を利用するにはPROFILEの設定が必須です。|
+|Song|不正な楽曲|楽曲情報の取得に失敗しました。|
+|Course|コースモードで呼び出された|この機能はコースモードでは使用できません。|
+
+```Lua
+YA_SHARE:Messages({
+    Profile = 'プロフィール未設定時のカスタムメッセージ',
+    Song    = THEME:GetString('ShareResult', 'InvalidSong'),  -- 言語ファイルに定義することで多言語対応可能
+    -- Courseは未指定なので変更されない
+})
+```
