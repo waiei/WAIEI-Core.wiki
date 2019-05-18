@@ -172,12 +172,27 @@ YA_SHARE:Messages({
 |Ultimate|なし|bool|特殊なライフ設定であるアルティメットライフかどうかを設定します。|
 
 ```Lua
+-- グルーヴレーダーの値をカスタマイズする
+local function customRadarValue(player, radarCategory)
+    local steps = GAMESTATE:GetCurrentSteps(player)
+    if not steps then
+        return 0
+    end
+    local radar = steps:GetRadarValues(player)
+    if not radar then
+        return 0
+    end
+    local val = math.floor(radar:GetValue(radarCategory) * 100)
+    -- 加工して返却
+    return (val + 50) / 2
+end
 -- 難易度の数値を2倍にする
 local function convertMeter(steps)
     return steps:GetMeter()*2
 end
 
 YA_SHARE:Functions({
+    RadarValue = customRadarValue,
     Meter      = convertMeter,
     -- 直接定義も可能
     ThemeColor = function()
