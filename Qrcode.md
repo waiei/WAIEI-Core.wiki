@@ -27,49 +27,53 @@ p2で指定するサイズは余白を含む大きさです。p3の余白の太�
 
 p4を大きくすればするほど長い文字列のQRコード生成ができますが、処理が重くなるので注意してください。
 
-    -- 任意の文字を表示するコード
-    t[#t+1] = Def.ActorFrame{
-        YA_QRCODE:Actor('ID', 100)..{
-            OnCommand = function(self)
-                -- 同じActorFrame内ならplaycommandで可能
-                self:playcommand('SetQr', {Id = 'ID', Text = '任意の文字'})
-            end
-        };
-    }
-　
-
-    -- YA_QRCODE:Actor()を別ファイルに書いている場合
-    t[#t+1] = Def.ActorFrame{
-        Def.Quad{
-            OnCommand = function(self)
-                self:zoomto(250,50)
-                -- Broadcastを使用
-                MESSAGEMAN:Broadcast('SetQr', {Id = 'ID', Text = '任意の文字'})
-            end
-        };
-    }
+```Lua
+-- 任意の文字を表示するコード
+t[#t+1] = Def.ActorFrame{
+    YA_QRCODE:Actor('ID', 100)..{
+        OnCommand = function(self)
+            -- 同じActorFrame内ならplaycommandで可能
+            self:playcommand('SetQr', {Id = 'ID', Text = '任意の文字'})
+        end
+    };
+}
+```
+```Lua
+-- YA_QRCODE:Actor()を別ファイルに書いている場合
+t[#t+1] = Def.ActorFrame{
+    Def.Quad{
+        OnCommand = function(self)
+            self:zoomto(250,50)
+            -- Broadcastを使用
+            MESSAGEMAN:Broadcast('SetQr', {Id = 'ID', Text = '任意の文字'})
+        end
+    };
+}
+```
 
 SetQrメッセージにはId（識別ID）とBefore（生成前コマンド）、After（生成後コマンド）を渡すことができます。
 
 これを利用してセルの部分をアニメーションさせることができます。
 
-    -- アニメーション用コマンド
-    local afterFunction = function(self, params)
-        self:diffuse(Color('Black'))
-        self:linear(20)
-        self:diffuse(HSV((params.Index*0.25)%360, 1, 0.75))
-    end
-    
-    Def.ActorFrame{
-        YA_QRCODE:Actor('Sample', 150);
-        OnCommand = function(self)
-            MESSAGEMAN:Broadcast('SetQr', {
-                Id    = 'Sample',
-                Text  = 'カラフルなコード',
-                After = afterFunction,    -- SetQrメッセージ後に実行
-            })
-        end;
-    }
+```Lua
+-- アニメーション用コマンド
+local afterFunction = function(self, params)
+    self:diffuse(Color('Black'))
+    self:linear(20)
+    self:diffuse(HSV((params.Index*0.25)%360, 1, 0.75))
+end
+
+Def.ActorFrame{
+    YA_QRCODE:Actor('Sample', 150);
+    OnCommand = function(self)
+        MESSAGEMAN:Broadcast('SetQr', {
+            Id    = 'Sample',
+            Text  = 'カラフルなコード',
+            After = afterFunction,    -- SetQrメッセージ後に実行
+        })
+    end;
+}
+```
 
 上記コードでは、QRコードのセルの色が黒色から虹色に20秒かけて変化します。
 
@@ -95,8 +99,11 @@ After、Beforeではparamsを受け取ることができます。それぞれ以
 
 好きな色を指定できますが、下地のほうが薄くなるようにしないと認識されなくなるので注意してください。
 
-    -- 下地：白、セル：赤
-    YA_QRCODE:Color(Color('White'), Color('Red'))
-
-    -- RGBA値で指定
-    YA_QRCODE:Color(color('#ffeeddcc'), color('#553311ff'))
+```Lua
+-- 下地：白、セル：赤
+YA_QRCODE:Color(Color('White'), Color('Red'))
+```
+```Lua
+-- RGBA値で指定
+YA_QRCODE:Color(color('#ffeeddcc'), color('#553311ff'))
+```
