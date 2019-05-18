@@ -186,6 +186,7 @@ local function customRadarValue(player, radarCategory)
     -- 加工して返却
     return (val + 50) / 2
 end
+
 -- 難易度の数値を2倍にする
 local function convertMeter(steps)
     return steps:GetMeter()*2
