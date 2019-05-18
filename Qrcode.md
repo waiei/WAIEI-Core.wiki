@@ -54,7 +54,7 @@ t[#t+1] = Def.ActorFrame{
 -- YA_SHAREとの連携
 t[#t+1] = Def.ActorFrame{
     -- QRコードのセル数（第3引数）はデフォルトの50では足りないので100くらいにしておく
-    YA_QRCODE:Actor('Sample', 200, 0, 100)..{
+    YA_QRCODE:Actor('ShareResult', 200, 0, 100)..{
         InitCommand = cmd(Center;visible,false);
         CodeCommand=function(self, params)
             local shareUrl = YA_SHARE:Url(params.PlayerNumber)
@@ -64,7 +64,7 @@ t[#t+1] = Def.ActorFrame{
                     -- QRコードを表示
                     self:visible(true)
                     MESSAGEMAN:Broadcast('SetQr', {
-                        Id    = 'Sample',
+                        Id    = 'ShareResult',
                         Text  = shareUrl.Url .. '?' .. shareUrl.Query,
                     })
                 else
