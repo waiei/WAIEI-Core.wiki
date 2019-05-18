@@ -6,19 +6,19 @@
 画面上部にテキストを表示します。主に変数の中身を確認したいときに使用します。
 
 nilを渡すと`<nil>`と表示されます。
-
-    _SYS('SAMPLE TEXT')
-
+```Lua
+_SYS('SAMPLE TEXT')
+```
 ***
 
 ## _SYS2(_mixed_ p1)
 **p1 : 表示させたい変数**
 
 画面上部に変数の内容を表示します。テーブルデータでも表示が可能です。
-
-    local a = {1, 2, 3}
-    _SYS2(a)
-
+```Lua
+local a = {1, 2, 3}
+_SYS2(a)
+```
 ***
 
 ## _LOG(_string_ p1)　＜！＞
@@ -27,8 +27,9 @@ nilを渡すと`<nil>`と表示されます。
 指定したテキストをStepManiaフォルダ直下のWAIEI Core.logに出力します。
 
 すでに同名ファイルがある場合は内容が置き換えられます。
-
-    _LOG('OUTPUT TEXT')
+```Lua
+_LOG('OUTPUT TEXT')
+```
 
 **！この関数は次期バージョンで挙動が変更されます。(YA_VER:Core() >= 18)**
 ### _LOG(_string_ p1, _bool_ p2)
