@@ -50,6 +50,32 @@ t[#t+1] = Def.ActorFrame{
     };
 }
 ```
+```Lua
+-- YA_SHAREとの連携
+t[#t+1] = Def.ActorFrame{
+    -- QRコードのセル数（第3引数）はデフォルトの50では足りないので100くらいにしておく
+    YA_QRCODE:Actor('Sample', 200, 0, 100)..{
+        InitCommand = cmd(Center;visible,false);
+        CodeCommand=function(self, params)
+            local shareUrl = YA_SHARE:Url(params.PlayerNumber)
+            -- CodeShowQRで定義したキーが押された
+            if params.Name == 'ShowQR' and shareUrl then
+                if shareUrl.Query then
+                    -- QRコードを表示
+                    self:visible(true)
+                    MESSAGEMAN:Broadcast('SetQr', {
+                        Id    = 'Sample',
+                        Text  = shareUrl.Url .. '?' .. shareUrl.Query,
+                    })
+                else
+                    -- エラー
+                    _SYS(shareUrl.Error)
+                end
+            end
+        end;
+    };
+}
+```
 
 SetQrメッセージにはId（識別ID）とBefore（生成前コマンド）、After（生成後コマンド）を渡すことができます。
 
