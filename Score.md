@@ -44,7 +44,7 @@ return Def.ActorFrame{
 
 ***
 
-## YA_SCORE:GetType()＜！＞
+## YA_SCORE:GetType()　＜！＞
 **！この関数は次期バージョンで実装されます。(YA_VER:Core() >= 21)**
 
 **return : _string_**
