@@ -12,8 +12,10 @@
 （コースモードは非対応のためStepManiaデフォルトの計算式となります。）
 
 ### Metrics.ini
-    [Gameplay]
-    UseInternalScoring=YA_SCORE:InternalScoring()
+```ini
+[Gameplay]
+UseInternalScoring=YA_SCORE:InternalScoring()
+```
 
 ***
 
@@ -34,6 +36,19 @@ p1が未指定の場合、`A`が選択されます。大文字小文字は区別
 |HYBRID|難易度が10以上の時のClassic計算式と同等|
 
 ### BGAnimations/ScreenGameplay ○○○
-    return Def.ActorFrame{
-        YA_SCORE:Actor('hybrid');
-    }
+```Lua
+return Def.ActorFrame{
+    YA_SCORE:Actor('hybrid');
+}
+```
+
+***
+
+## YA_SCORE:GetType()＜！＞
+**！この関数は次期バージョンで実装されます。(YA_VER:Core() >= 21)**
+
+**return : _string_**
+
+現在のスコア計算式を表す文字列を返却します。
+
+`YA_SCORE:Actor()`を使用していない場合はnilが返却されます。
