@@ -116,6 +116,30 @@ After、Beforeではparamsを受け取ることができます。それぞれ以
 
 ***
 
+## YA_QRCODE:Static(_string_ p1, _int_ p2, _int_ p3)
+**p1 : QRコードの内容**
+
+**p2(optional) : サイズ（デフォルト50）**
+
+**p3(optional) : 余白の太さ（デフォルト0）**
+
+**return : _ActorFrame_**
+
+QRコードの表示を行うActorFrameを返却します。
+
+Actorと異なり、後から内容を変更することはできません。
+
+変更できない代わりに余計なメモリ確保を行わないので、比較的軽い処理にすることができます。
+
+```Lua
+-- 任意の文字を表示するコード
+t[#t+1] = Def.ActorFrame{
+    YA_QRCODE:Static('QRコードサンプル', 100);
+}
+```
+
+***
+
 ## YA_QRCODE:Color(_color_ p1, _color_ p2)
 **p1(optional) : 下地の色（デフォルト白）**
 
