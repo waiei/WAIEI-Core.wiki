@@ -1,8 +1,6 @@
 # YA_SHARE
 
-**！この機能は今後改修される可能性が非常に高いです**
-
-通常は`YA_SHARE:Actor()`だけで問題ありません。
+簡単に利用したいだけの場合は`YA_SHARE:Actor()`を呼び出すだけで問題ありません。
 
 ## YA_SHARE:Actor(_bool_ p1, _table_ p2)
 **p1(optional) : 利用可能フラグ（デフォルト : 有効）**
@@ -32,46 +30,14 @@ return Def.ActorFrame{
 
 ***
 
-## YA_SHARE:Send(_string_ p1)　＜！＞
-**p1 : アドレス**
-
-指定したアドレスをブラウザで開きます。
-
-**！この関数は次期バージョンで挙動が変更されます。(YA_VER:Core() >= 18)**
-### YA_SHARE:Send(_string_ p1)
+## YA_SHARE:Send(_string_ p1)
 **p1 : クエリ**
 
 リザルト共有の連携システムのアドレスに指定したクエリを追加してブラウザで開きます。
 
 ***
 
-## YA_SHARE:Url(_PlayerNumber_ p1, _table_ p2)　＜！＞
-**p1 : プレイヤー定数**
-
-**p2(optional) : 日時が格納されたテーブル**
-
-**return : _string_**
-
-リザルト共有連携システムへのURLを生成します。
-
-p2にはリザルト画面へ遷移した時刻をテーブルにして渡してください。
-テーブル内容は以下の通りです。
-
-```Lua
-{
-    year   = Year(),
-    month  = (MonthOfYear()+1),
-    day    = DayOfMonth(),
-    hour   = Hour(),
-    minute = Minute(),
-}
-```
-
-指定しなくても問題ないですが、関数呼び出し時の時刻となるため正確性に欠けます。
-
-**！この関数は次期バージョンで挙動が変わります。(YA_VER:Core() >= 18)**
-
-### YA_SHARE:Url(_PlayerNumber_ p1, _table_ p2)
+## YA_SHARE:Url(_PlayerNumber_ p1, _table_ p2)
 **p1 : プレイヤー定数**
 
 **p2(optional) : 日時が格納されたテーブル**
@@ -111,10 +77,7 @@ end
 
 ***
 
-## YA_SHARE:Messages(_table_ p1)　＜！＞
-
-**！この関数は次期バージョンで実装されます。(YA_VER:Core() >= 21)**
-
+## YA_SHARE:Messages(_table_ p1)
 **p1 : メッセージのテーブル**
 
 **return : _table_**
@@ -145,10 +108,7 @@ YA_SHARE:Messages({
 
 ***
 
-## YA_SHARE:Functions(_table_ p1)　＜！＞
-
-**！この関数は次期バージョンで実装されます。(YA_VER:Core() >= 21)**
-
+## YA_SHARE:Functions(_table_ p1)
 **p1 : 関数のテーブル**
 
 **return : _table_**
