@@ -1,6 +1,4 @@
-# YA_QRCODE ＜！＞
-
-**！この機能は次期バージョンで実装されます。(YA_VER:Core() >= 18)**
+# YA_QRCODE
 
 好きな文字を指定してQRコードを表示することができます。
 
@@ -117,8 +115,6 @@ After、Beforeではparamsを受け取ることができます。それぞれ以
 ***
 
 ## YA_QRCODE:Static(_string_ p1, _int_ p2, _int_ p3)
-**(YA_VER:Core() >= 22)**
-
 **p1 : QRコードの内容**
 
 **p2(optional) : サイズ（デフォルト50）**
