@@ -21,18 +21,7 @@ _SYS2(a)
 ```
 ***
 
-## _LOG(_string_ p1)　＜！＞
-**p1 : 出力したいテキスト**
-
-指定したテキストをStepManiaフォルダ直下のWAIEI Core.logに出力します。
-
-すでに同名ファイルがある場合は内容が置き換えられます。
-```Lua
-_LOG('OUTPUT TEXT')
-```
-
-**！この関数は次期バージョンで挙動が変更されます。(YA_VER:Core() >= 18)**
-### _LOG(_string_ p1, _bool_ p2)
+## _LOG(_string_ p1, _bool_ p2)
 **p1 : 出力したいテキスト**
 
 **p2 : 上書きフラグ（デフォルト : false）**
