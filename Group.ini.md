@@ -2,61 +2,9 @@
 
 Group.iniの書式そのものについては別途まとめてありますのでそちらをご覧ください。
 
-[waiei / Group.iniコマンドリスト](https://sm.waiei.net/other/group.html)
+ver 20210105より、Group.luaの読み込みにも対応しました。
 
-基本的に`Open, Value`はリザルト画面のような読み込みに時間のかかってもいい画面で使用する想定です。
-
-選曲画面のように速度が求められる画面では`Scan`関連の関数を使用してください。
-
-## YA_GROUP:Open(_string_ p1)
-**p1 : グループ名**
-
-**return : _[(FILE)](File)_**
-
-指定したグループのGroup.ini開き、`Read, File, Close, Parameter`を利用できるようにします。
-
-`Read, File, Close, Parameter`は[YA_FILE](File)と同じ方法で使用できます。
-
-`File, Parameter`の利用後は必ず`Close`を使用して閉じてください。
-
-ファイルが取得できなかった場合はnilが返却されます。
-
-この関数は、呼び出されるたびにファイルへアクセスするため処理に時間がかかります。
-
-METERTYPE、MENUCOLOR等、リアルタイムかつできるだけ高速に呼び出したい場合は後述の`YA_GROUP:Scan()`関連をご利用ください。
-
-```Lua
-local group = YA_GROUP:Open('FIXED Project')    -- 「FIXED Project」のGroup.iniを読み取る準備
-if group then
-    _SYS(group:Parameter('url'))                -- #URLを取得
-    group:Close()                               -- 最後は閉じること
-end
-```
-
-***
-
-## YA_GROUP:Value(_string_ p1, _string_ p2)
-**p1 : (FILE):Parameterで取得した内容**
-
-**p2 : 検索文字**
-
-**return : _string_**
-
-MENUCOLOR等、複数値を記述できる書式のパラメータから指定したテキストの情報を読み取ります。
-
-p1に渡すテキストは`#パラメータ:値A|楽曲フォルダ1|楽曲フォルダ2...:値B|楽曲フォルダ1|楽曲フォルダ2...;`形式を`(FILE):Parameter()`で取得した値となります。
-検索文字の情報がない場合、最初の値が返却されます。
-
-```Lua
-local group = YA_GROUP:Open('FIXED Project')         -- 「FIXED Project」のGroup.iniを読み取る準備
-if group then
-    local names = group:Parameter('OriginalName')    -- ORIGINALNAMEを取得
-    _SYS(YA_GROUP:Value(names, 'white_spring'))      -- white_springのORIGINALNAMEを取得
-    group:Close()                                    -- 最後は閉じること
-end
-```
-
-***
+[Group.ini-lua](https://github.com/waiei/Group.ini-lua/blob/main/README_JP.md)
 
 ## YA_GROUP:FolderName(_Song_ p1)
 **p1 : 楽曲**
