@@ -110,7 +110,7 @@ return Def.ActorFrame{(省略)}
 
 #NAMEが定義されていない場合はグループ名がそのまま返却されます。
 
-事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
+事前に`YA_GROUP:Scan()`の実行が必要です。
 
 ```Lua
 local song = GAMESTATE:GetCurrentSong()    -- 現在の楽曲を取得
@@ -133,7 +133,7 @@ end
 
 これは、グループフォルダ名を変更しても#ORIGINALNAMEで指定したフォルダとして扱うためのパラメータであり、[YA_SHARE](Share)等グループ名が変更されると挙動に影響が出る場合の回避策として使用します。
 
-事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
+事前に`YA_GROUP:Scan()`の実行が必要です。
 
 ```Lua
 local song = GAMESTATE:GetCurrentSong()    -- 現在の楽曲を取得
@@ -157,7 +157,7 @@ end
 
 #MENUCOLORが定義されていない場合は`Color('White')`が返却されます。
 
-事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
+事前に`YA_GROUP:Scan()`の実行が必要です。
 
 ### MusicWheelItem Song NormalPart
 ```Lua
@@ -179,7 +179,7 @@ end
 
 #METERTYPEが定義されていない場合は`DDR`が返却されます。
 
-事前に`YA_GROUP:Scan()`が行われていない場合は、この関数呼び出し時に`YA_GROUP:Scan()`が実行されます。
+事前に`YA_GROUP:Scan()`の実行が必要です。
 
 ```Lua
 local song = GAMESTATE:GetCurrentSong()    -- 現在の楽曲を取得
@@ -203,13 +203,16 @@ end
 
 Group.iniの`#SortList_Front, #SortList_Rear`に記載された順序に沿って楽曲が並ぶようにソート定義ファイルを作成します。
 
-定義したデータは`Themes/テーマ名/Other/SongManager ソート名.txt`に保存され、`SONGMAN:SetPreferredSongs()`で指定後に選曲画面で「ユーザーソート」（Preferred）を選択すると定義通りの順序に並んで表示されます。
+定義したデータは`Themes/テーマ名/Other/SongManager ソート名.txt`に保存され、選曲画面で「ユーザーソート」（Preferred）を選択すると定義通りの順序に並んで表示されます。
+`SONGMAN:SetPreferredSongs()`は自動的に実行されます。
+
+事前に`YA_GROUP:Scan()`の実行が必要です。
 
 ※すべての楽曲フォルダ名が記載されるので、テーマ配信時に消し忘れの無いようご注意ください。
 
 ### BGAnimations/ScreenSelectMusic ○○○
 ```Lua
+YA_GROUP:Scan()           -- スキャン必須
 YA_GROUP:SortSongs('Sample')           -- 定義ファイルを作成
-SONGMAN:SetPreferredSongs('Sample')    -- カスタムソートを指定
 return Def.ActorFrame{(省略)}
 ```
