@@ -75,7 +75,8 @@ t[#t+1] = Def.ActorFrame{
 }
 ```
 
-SetQrメッセージにはId（識別ID）とBefore（生成前コマンド）、After（生成後コマンド）を渡すことができます。
+SetQrメッセージにはId（識別ID）とBefore（生成前コマンド）、After（生成後コマンド）を渡すことができます。  
+※仕様変更予定
 
 これを利用してセルの部分をアニメーションさせることができます。
 
@@ -114,7 +115,7 @@ After、Beforeではparamsを受け取ることができます。それぞれ以
 
 ***
 
-## YA_QRCODE:Static(_string_ p1, _int_ p2, _int_ p3)
+## ~~YA_QRCODE:Static(_string_ p1, _int_ p2, _int_ p3)~~ ※廃止予定
 **p1 : QRコードの内容**
 
 **p2(optional) : サイズ（デフォルト50）**
