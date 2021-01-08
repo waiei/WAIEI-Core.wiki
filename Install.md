@@ -21,4 +21,5 @@ Windows環境では基本的にzipをダウンロードします。一覧が表�
 
 ## 開発者向け最新バージョン
 ![Install](https://waiei.net/wiki_img/waiei_core/inst_4.png)
+
 Releaseされていない変更点が必要な場合は、トップページからMasterブランチのZIPをダウンロードしてください。
